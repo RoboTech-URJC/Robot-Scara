@@ -11,6 +11,17 @@
 
 It features an **electromagnet** as its end effector and an **overhead camera**, allowing it to **play Tic-Tac-Toe against a human**: the camera detects the human's blue pieces, a minimax algorithm decides the robot's next move, and the SCARA arm places or moves its own piece using the magnet.
 
+## 👥 Contributors
+
+| Name | GitHub | Role |
+|---|---|---|
+| Justo Dario | [@JustoDario](https://github.com/JustoDario) | Project Leader |
+| Marcos Moreno | [@Marcox300](https://github.com/Marcox300) | Project Leader |
+| Adrián Manzanares | [@Amanza17](https://github.com/Amanza17) | Head of the Association |
+| María | [@mbenito9](https://github.com/mbenito9) | Contributor |
+| Luis | [@luisitoon28](https://github.com/luisitoon28) | Contributor |
+| Mario | [@MarioC05](https://github.com/MarioC05) | Contributor |
+
 ## 🎥 Demo Video
 
 [![Demo video](https://img.youtube.com/vi/Tudj6pG5uQk/0.jpg)](https://youtu.be/Tudj6pG5uQk)
@@ -112,10 +123,6 @@ python3 ordenador_scara_3raya.py
 - Precise object placement.
 - Motion imitation.
 - Playing chess.
-
-## 👥 Contributors
-
-[JustoDario](https://github.com/JustoDario) · [MarcosMoreno](https://github.com/Marcox300) · [Adrián Manzanares](https://github.com/Amanza17)
 
 ## 📄 License
 

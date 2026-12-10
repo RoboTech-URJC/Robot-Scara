@@ -1,143 +1,233 @@
-<?xml version="1.0" ?>
+<?xml version="1.0"?>
+<!--
+  SCARA kinematics, meshes and inertial data (single source of truth of the robot model).
+  Exported from Blender with Phobos (same 3D models as the printed parts) and adapted:
+    - mesh paths as package://, readable material names,
+    - joint limits: Phobos exported one placeholder for every joint with effort = velocity = 0,
+      replaced by the values below (all `estimado` until the limit switches are installed),
+    - zero inertias of the gripper parts replaced by 1e-6 (estimado).
+  Masses and inertias: Phobos/Blender (not measured). Use robots/scara.urdf.xacro as entry point.
+-->
 <robot name="scara" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-<xacro:include filename="materials.xacro"/>
+  <xacro:include filename="$(find scara_description)/urdf/materials.xacro"/>
 
-
-<link name="base_link">
-  <inertial>
-    <origin xyz="-0.032360929892306156 -0.03817985577112359 -0.027455736774146224" rpy="0 0 0"/>
-    <mass value="5.219237339977411"/>
-    <inertia ixx="0.011284" iyy="0.032378" izz="0.04101" ixy="0.002711" iyz="-0.000178" ixz="-0.000376"/>
-  </inertial>
-  <visual>
-    <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-    <geometry>
-      <mesh filename="package://scara_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
-    </geometry>
-    <material name="silver"/>
-  </visual>
-  <collision>
-    <origin xyz="0 0 0" rpy="1.5708 0 0"/>
-    <geometry>
-      <mesh filename="package://scara_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
-    </geometry>
-  </collision>
-</link>
-
-<link name="arm_link_1">
-  <inertial>
-    <origin xyz="0.061652068268010854 4.958390842194765e-05 -0.018720530189430318" rpy="0 0 0"/>
-    <mass value="3.3361153817528812"/>
-    <inertia ixx="0.003823" iyy="0.028454" izz="0.03056" ixy="-1e-06" iyz="0.0" ixz="0.001281"/>
-  </inertial>
-  <visual>
-    <origin xyz="-0.0755 0.04513 -0.202307" rpy="1.5708 0 0"/>
-    <geometry>
-      <mesh filename="package://scara_description/meshes/arm_link_1.stl" scale="0.001 0.001 0.001"/>
-    </geometry>
-    <material name="silver"/>
-  </visual>
-  <collision>
-    <origin xyz="-0.0755 0.04513 -0.202307" rpy="1.5708 0 0"/>
-    <geometry>
-      <mesh filename="package://scara_description/meshes/arm_link_1.stl" scale="0.001 0.001 0.001"/>
-    </geometry>
-  </collision>
-</link>
-
-<link name="forearm_link_1">
-  <inertial>
-    <origin xyz="0.039237741083103794 0.13667447764874746 0.18305597823939246" rpy="0 0 0"/>
-    <mass value="2.839268182842396"/>
-    <inertia ixx="0.006929" iyy="0.008158" izz="0.012889" ixy="0.004912" iyz="4e-05" ixz="-4.5e-05"/>
-  </inertial>
-  <visual>
-    <origin xyz="-0.2435 0.035 -0.202307" rpy="1.5708 0 0"/>
-    <geometry>
-      <mesh filename="package://scara_description/meshes/forearm_link_1.stl" scale="0.001 0.001 0.001"/>
-    </geometry>
-    <material name="silver"/>
-  </visual>
-  <collision>
-    <origin xyz="-0.2435 0.035 -0.202307" rpy="1.5708 0 0"/>
-    <geometry>
-      <mesh filename="package://scara_description/meshes/forearm_link_1.stl" scale="0.001 0.001 0.001"/>
-    </geometry>
-  </collision>
-</link>
-
-<link name="wrist_link_1">
-  <inertial>
-    <origin xyz="0.0007189203809285227 0.02272519446366081 0.2331044987307334" rpy="0 0 0"/>
-    <mass value="0.3289080564819458"/>
-    <inertia ixx="0.000118" iyy="0.000117" izz="0.000215" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
-  </inertial>
-  <visual>
-    <origin xyz="-0.372837 0.04513 -0.202307" rpy="1.5708 0 -0.78"/>
-    <geometry>
-      <mesh filename="package://scara_description/meshes/wrist_link_1.stl" scale="0.001 0.001 0.001"/>
-    </geometry>
-    <material name="silver"/>
-  </visual>
-  <collision>
-    <origin xyz="-0.372837 0.04513 -0.202307" rpy="1.5708 0 0"/>
-    <geometry>
-      <mesh filename="package://scara_description/meshes/wrist_link_1.stl" scale="0.001 0.001 0.001"/>
-    </geometry>
-  </collision>
-</link>
-
-<link name="z_link_1">
-  <inertial>
-    <origin xyz="0.0010129123085257999 0.00044657636701683767 0.17837058457639143" rpy="0 0 0"/>
-    <mass value="4.1421291200821075"/>
-    <inertia ixx="0.122256" iyy="0.122323" izz="0.008098" ixy="-1e-06" iyz="-0.000407" ixz="-0.000283"/>
-  </inertial>
-  <visual>
-    <origin xyz="-0.0425 0.04513 0.016693" rpy="1.5708 0 0"/>
-    <geometry>
-      <mesh filename="package://scara_description/meshes/z_link_1.stl" scale="0.001 0.001 0.001"/>
-    </geometry>
-    <material name="silver"/>
-  </visual>
-  <collision>
-    <origin xyz="-0.0425 0.04513 0.016693" rpy="1.5708 0 0"/>
-    <geometry>
-      <mesh filename="package://scara_description/meshes/z_link_1.stl" scale="0.001 0.001 0.001"/>
-    </geometry>
-  </collision>
-</link>
-
-<joint name="z_joint" type="prismatic">
-  <origin xyz="0.033 0.0 0.219" rpy="0 0 0"/>
-  <parent link="z_link_1"/>
-  <child link="arm_link_1"/>
-  <axis xyz="0.0 0.0 -1.0"/>
-  <limit upper="0.118" lower="-0.13" effort="100" velocity="100"/>
-</joint>
-
-<joint name="elbow_joint" type="continuous">
-  <origin xyz="0.195 0 0" rpy="0 0 0.78"/>
-  <parent link="arm_link_1"/>
-  <child link="forearm_link_1"/>
-  <axis xyz="0.0 -0.0 1.0"/>
-</joint>
-
-<joint name="wrist_joint" type="revolute">
-  <origin xyz="0.152337 0 -0.080329" rpy="0 0 0"/>
-  <parent link="forearm_link_1"/>
-  <child link="wrist_link_1"/>
-  <axis xyz="0.0 -0.0 1.0"/>
-  <limit upper="1.919862" lower="-2.617994" effort="100" velocity="100"/>
-</joint>
-
-<joint name="shoulder_joint" type="revolute">
-  <origin xyz="0.0425 -0.04513 -0.016693" rpy="0 0 0"/>
-  <parent link="base_link"/>
-  <child link="z_link_1"/>
-  <axis xyz="-0.0 -0.0 1.0"/>
-  <limit upper="0.872665" lower="-4.101524" effort="100" velocity="100"/>
-</joint>
-
+  <joint name="shoulder_joint" type="revolute">
+    <limit lower="-1.67" upper="1.94" effort="10.0" velocity="1.0"/>  <!-- estimado: Phobos placeholder, pending limit switches -->
+    <origin rpy="-0.00000 -0.00000 -0.00725" xyz="-0.00008 0.00031 0.04841"/>
+    <parent link="base_link"/>
+    <child link="shoulder_link"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+  </joint>
+  <joint name="slider_joint" type="prismatic">
+    <limit lower="-0.10" upper="0.15" effort="100.0" velocity="0.05"/>  <!-- estimado: travel along the column from meshes, ~0.25 m as in the old model -->
+    <origin rpy="0.00000 0.00000 0.00725" xyz="-0.00028 -0.00031 0.16082"/>
+    <parent link="shoulder_link"/>
+    <child link="arm_link"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+  </joint>
+  <joint name="forearm_joint" type="revolute">
+    <limit lower="-1.67" upper="1.94" effort="10.0" velocity="1.0"/>  <!-- estimado: Phobos placeholder, pending limit switches -->
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.22272 -0.00264 -0.05990"/>
+    <parent link="arm_link"/>
+    <child link="forearm_link"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+  </joint>
+  <joint name="wrist_joint" type="revolute">
+    <limit lower="-1.67" upper="1.94" effort="10.0" velocity="1.0"/>  <!-- estimado: Phobos placeholder, pending limit switches -->
+    <origin rpy="-0.00000 0.00000 0.00000" xyz="0.14141 -0.00000 -0.02809"/>
+    <parent link="forearm_link"/>
+    <child link="wrist_link"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+  </joint>
+  <joint name="gripper_base_fixed" type="fixed">
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.00010 0.00014 -0.05624"/>
+    <parent link="wrist_link"/>
+    <child link="gripper_base_link"/>
+  </joint>
+  <joint name="finger_1_joint" type="prismatic">
+    <!-- Both fingers are driven by one servo: positive closes. At 0 the gap between the finger
+         faces is 22 mm; range from the meshes: 42 mm (open) to 2 mm (closed). estimado -->
+    <limit lower="-0.010" upper="0.010" effort="1.17" velocity="0.05"/>
+    <origin rpy="0.00000 1.57080 0.00000" xyz="-0.01877 0.00661 -0.02090"/>
+    <parent link="gripper_base_link"/>
+    <child link="finger_1_link"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+  </joint>
+  <joint name="finger_2_joint" type="prismatic">
+    <!-- Both fingers are driven by one servo: positive closes. At 0 the gap between the finger
+         faces is 22 mm; range from the meshes: 42 mm (open) to 2 mm (closed). estimado -->
+    <limit lower="-0.010" upper="0.010" effort="1.17" velocity="0.05"/>
+    <origin rpy="0.00000 -1.57080 0.00000" xyz="0.01692 0.00685 -0.02094"/>
+    <parent link="gripper_base_link"/>
+    <child link="finger_2_link"/>
+    <axis xyz="0.00000 0.00000 1.00000"/>
+    <mimic joint="finger_1_joint" multiplier="1.0" offset="0.0"/>
+  </joint>
+  <joint name="tcp_fixed" type="fixed">
+    <origin rpy="-3.14159 0.00000 0.00000" xyz="-0.00068 0.00661 -0.02937"/>
+    <parent link="gripper_base_link"/>
+    <child link="tcp_link"/>
+  </joint>
+  <link name="base_link">
+    <collision name="base_collision">
+      <origin rpy="1.57080 -0.00000 -0.00725" xyz="-0.08739 0.01373 -0.00315"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/base_link.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00116" ixy="0.00051" ixz="0.00004" iyy="0.00452" iyz="-0.00005" izz="0.00539"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.09125 0.00929 -0.00718"/>
+      <mass value="0.75000"/>
+    </inertial>
+    <visual name="base">
+      <material name="red"/>
+      <origin rpy="1.57080 -0.00000 -0.00725" xyz="-0.08739 0.01373 -0.00315"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/base_link.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="shoulder_link">
+    <collision name="z_slider_collision">
+      <origin rpy="1.57080 0.00000 0.00725" xyz="0.00142 -0.00062 0.15525"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/z_link_1.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.02313" ixy="0.00000" ixz="0.00003" iyy="0.02314" iyz="-0.00005" izz="0.00132"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00097 -0.00011 0.15516"/>
+      <mass value="1.10000"/>
+    </inertial>
+    <visual name="z_slider">
+      <material name="black"/>
+      <origin rpy="1.57080 0.00000 0.00000" xyz="0.00142 -0.00062 0.15525"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/z_link_1.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="arm_link">
+    <collision name="arm_collision">
+      <origin rpy="1.57080 -0.00000 -0.00725" xyz="0.07268 0.00009 -0.00145"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/arm_link_1.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00044" ixy="0.00003" ixz="-0.00001" iyy="0.00500" iyz="0.00000" izz="0.00528"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.09384 -0.00053 0.00116"/>
+      <mass value="0.60000"/>
+    </inertial>
+    <visual name="arm">
+      <material name="red"/>
+      <origin rpy="1.57080 -0.00000 -0.00725" xyz="0.07268 0.00009 -0.00145"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/arm_link_1.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="forearm_link">
+    <collision name="forearm_collision">
+      <origin rpy="1.57080 0.00000 0.71771" xyz="0.04104 0.00056 -0.00542"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/forearm_link_1.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00030" ixy="0.00001" ixz="0.00000" iyy="0.00218" iyz="0.00000" izz="0.00226"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.06118 0.00029 0.00002"/>
+      <mass value="0.50000"/>
+    </inertial>
+    <visual name="forearm">
+      <material name="red"/>
+      <origin rpy="1.57080 0.00000 0.71771" xyz="0.04104 0.00056 -0.00542"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/forearm_link_1.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="wrist_link">
+    <collision name="wrist_collision">
+      <origin rpy="1.57080 -0.00000 -0.00725" xyz="0.00023 -0.00008 -0.00367"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/wrist_link_1.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00001" ixy="-0.00000" ixz="-0.00000" iyy="0.00001" iyz="0.00000" izz="0.00002"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00128 -0.00045 -0.00484"/>
+      <mass value="0.04500"/>
+    </inertial>
+    <visual name="wrist">
+      <material name="red"/>
+      <origin rpy="1.57080 -0.00000 -0.00725" xyz="0.00023 -0.00008 -0.00367"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/wrist_link_1.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="gripper_base_link">
+    <collision name="gripper_base_collision">
+      <origin rpy="-1.57080 -0.00338 3.13434" xyz="-0.00302 -0.00065 0.01961"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/BASE.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>  <!-- estimado: exported as 0 -->
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00035 -0.00000 0.02209"/>
+      <mass value="0.01000"/>
+    </inertial>
+    <visual name="gripper_base">
+      <material name="black"/>
+      <origin rpy="-1.57080 -0.00338 3.13434" xyz="-0.00302 -0.00065 0.01961"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/BASE.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="finger_1_link">
+    <collision name="finger_1_collision">
+      <origin rpy="0.00000 0.00000 -1.57080" xyz="-0.01373 -0.00509 -0.00022"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/CELUST_2.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>  <!-- estimado: exported as 0 -->
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00294 -0.00031 0.00016"/>
+      <mass value="0.01000"/>
+    </inertial>
+    <visual name="finger_1">
+      <material name="black"/>
+      <origin rpy="-0.00338 0.00725 -1.57080" xyz="-0.01373 -0.00509 -0.00022"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/CELUST_2.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="finger_2_link">
+    <collision name="finger_2_collision">
+      <origin rpy="0.00000 -0.00000 1.57080" xyz="0.01363 -0.00536 -0.00001"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/CELUST_1.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>  <!-- estimado: exported as 0 -->
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00304 -0.00043 0.00026"/>
+      <mass value="0.01000"/>
+    </inertial>
+    <visual name="finger_2">
+      <material name="black"/>
+      <origin rpy="0.00000 0.00725 1.57080" xyz="0.01363 -0.00536 -0.00001"/>
+      <geometry>
+        <mesh filename="package://scara_description/meshes/dae/CELUST_1.dae" scale="0.00100 0.00100 0.00100"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="tcp_link"/>
 </robot>

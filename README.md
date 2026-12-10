@@ -4,6 +4,18 @@ ROS 2 version of the RoboTech URJC SCARA arm, based on the
 [HowToMechatronics SCARA](https://howtomechatronics.com/projects/scara-robot-how-to-build-your-own-arduino-based-robot/).
 The Arduino + Python version that plays tic-tac-toe lives in the `main` branch.
 
+## Demo video
+
+[![Pick and place of a chess piece in simulation](docs/images/video_thumbnail.png)](docs/videos/scara_chess_pick_place.mp4)
+
+The SCARA picks a black pawn from e5 and places it on b5, in Gazebo with `ros2_control`
+([video](docs/videos/scara_chess_pick_place.mp4), 22 s). The grasp is real physics: the gripper
+stalls on the pawn and carries it by friction. Because the current gripper is too wide to pick
+pieces from the initial position (see [Known limitations](#known-limitations)), the pawn was
+moved to e5 before the recording.
+
+## Screenshots
+
 ![SCARA on a table in front of a chess board](docs/images/chess_house_overview.png)
 
 | Chess board | Arm over the board |

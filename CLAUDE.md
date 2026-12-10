@@ -238,6 +238,14 @@ lógica del juego). La fidelidad de la física (inercias exactas) **no** es prio
 - La IK a mano con solo L1/L2 falla ~7 mm por los offsets laterales de los orígenes de joint:
   usar la cadena completa del URDF (o MoveIt).
 - `capture.py`: copiar el **penúltimo** frame (el último puede estar a medio escribir).
+- **Vídeo demo** `docs/videos/scara_chess_pick_place.mp4` (2026-12-10, 22 s, 720p): pick & place
+  real de un peón negro de e5 a b5. **Escena preparada:** antes de grabar se movió `black_pawn_h7`
+  a e5 con `gz service .../set_pose` (la pinza actual no cabe para coger desde la posición
+  inicial). IK numérica con la cadena del URDF y muñeca = −(q1+q2) para orientación constante;
+  agarre con `gripper_controller` → stall en 0.0046 m (diámetro de colisión del peón 13 mm).
+  Grabado con dos cámaras de Gazebo a 30 Hz (frames por tiempo de simulación) y montado con
+  ffmpeg (general → primer plano → general, título con `drawtext`). Los scripts de la demo no
+  están en el repo.
 
 ### Pendiente / problemas conocidos
 

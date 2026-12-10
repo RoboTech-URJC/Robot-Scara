@@ -53,14 +53,14 @@
     <inertia ixx="0.006929" iyy="0.008158" izz="0.012889" ixy="0.004912" iyz="4e-05" ixz="-4.5e-05"/>
   </inertial>
   <visual>
-    <origin xyz="-0.2705 0.216436 0.050022" rpy="1.5708 0 0"/>
+    <origin xyz="-0.2435 0.035 -0.202307" rpy="1.5708 0 0"/>
     <geometry>
       <mesh filename="package://scara_description/meshes/forearm_link_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
-    <origin xyz="-0.2705 0.216436 0.050022" rpy="1.5708 0 0"/>
+    <origin xyz="-0.2435 0.035 -0.202307" rpy="1.5708 0 0"/>
     <geometry>
       <mesh filename="package://scara_description/meshes/forearm_link_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
@@ -74,14 +74,14 @@
     <inertia ixx="0.000118" iyy="0.000117" izz="0.000215" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
   </inertial>
   <visual>
-    <origin xyz="-0.372837 0.158436 0.130351" rpy="1.5708 0 0"/>
+    <origin xyz="-0.372837 0.04513 -0.202307" rpy="1.5708 0 -0.78"/>
     <geometry>
       <mesh filename="package://scara_description/meshes/wrist_link_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
-    <origin xyz="-0.372837 0.158436 0.130351" rpy="1.5708 0 0"/>
+    <origin xyz="-0.372837 0.04513 -0.202307" rpy="1.5708 0 0"/>
     <geometry>
       <mesh filename="package://scara_description/meshes/wrist_link_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
@@ -118,14 +118,14 @@
 </joint>
 
 <joint name="elbow_joint" type="continuous">
-  <origin xyz="0.195 -0.171306 -0.252329" rpy="0 0 0"/>
+  <origin xyz="0.195 0 0" rpy="0 0 0.78"/>
   <parent link="arm_link_1"/>
   <child link="forearm_link_1"/>
   <axis xyz="0.0 -0.0 1.0"/>
 </joint>
 
 <joint name="wrist_joint" type="revolute">
-  <origin xyz="0.102337 0.058 -0.080329" rpy="0 0 0"/>
+  <origin xyz="0.152337 0 -0.080329" rpy="0 0 0"/>
   <parent link="forearm_link_1"/>
   <child link="wrist_link_1"/>
   <axis xyz="0.0 -0.0 1.0"/>

@@ -1,1 +1,7 @@
-repositories:
+# Dependencies built from source. Import them from the workspace root:
+#   vcs import src < src/Robot-Scara/third_parties.repos
+#   rosdep install --from-paths src --ignore-src -y
+#
+# Planned: a4988_motor_control_hardware_interface (ros2_control hardware interface for
+# A4988 stepper drivers, separate repo authored by Justo). Add it here when it exists.
+repositories: {}

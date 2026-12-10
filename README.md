@@ -37,6 +37,12 @@ It features an **electromagnet** as its end effector and an **overhead camera**,
 | María | [@mbenito9](https://github.com/mbenito9) | Contributor |
 | Luis | [@luisitoon28](https://github.com/luisitoon28) | Contributor |
 | Mario | [@MarioC05](https://github.com/MarioC05) | Contributor |
+| — | [@alrolo1](https://github.com/alrolo1) | Contributor |
+| — | [@Edu-Afl](https://github.com/Edu-Afl) | Contributor |
+| — | [@granizocieza-cmyk](https://github.com/granizocieza-cmyk) | Contributor |
+| — | [@Iv00n8](https://github.com/Iv00n8) | Contributor |
+| — | [@jdelesc](https://github.com/jdelesc) | Contributor |
+| — | [@sokhna1](https://github.com/sokhna1) | Contributor |
 
 ## 🎥 Demo Video
 
@@ -171,6 +177,12 @@ El robot cuenta con un **electroimán** como herramienta de trabajo y una **cám
 | María | [@mbenito9](https://github.com/mbenito9) | Colaboradora |
 | Luis | [@luisitoon28](https://github.com/luisitoon28) | Colaborador |
 | Mario | [@MarioC05](https://github.com/MarioC05) | Colaborador |
+| — | [@alrolo1](https://github.com/alrolo1) | Colaborador |
+| — | [@Edu-Afl](https://github.com/Edu-Afl) | Colaborador |
+| — | [@granizocieza-cmyk](https://github.com/granizocieza-cmyk) | Colaborador |
+| — | [@Iv00n8](https://github.com/Iv00n8) | Colaborador |
+| — | [@jdelesc](https://github.com/jdelesc) | Colaborador |
+| — | [@sokhna1](https://github.com/sokhna1) | Colaborador |
 
 ## 🎥 Vídeo de demostración
 

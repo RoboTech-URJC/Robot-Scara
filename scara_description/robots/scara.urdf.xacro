@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<!--
+  Entry point of the SCARA robot description.
+  Kinematics, meshes and inertias live in urdf/scara.xacro (single source of truth).
+  This file adds what depends on how the robot is run:
+    - fixing the robot to the world,
+    - the ros2_control system (hardware plugin selected with the `hardware` arg),
+    - the Gazebo ros2_control plugin (only when hardware:=gazebo).
+
+  Args:
+    hardware          mock | gazebo   (real hardware plugin: pending)
+    controllers_file  ros2_control controllers config used by Gazebo
+-->
+<robot name="scara" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="hardware" default="mock"/>
+  <xacro:arg name="controllers_file"
+             default="$(find scara_description)/config/scara_controllers.yaml"/>
+
+  <!-- Height of base_link over the ground: lowest point of base_link.stl is z = -0.035 m
+       in the base_link frame. CAD -->
+  <xacro:property name="base_height" value="0.035"/>
+
+  <xacro:include filename="$(find scara_description)/urdf/scara.xacro"/>
+  <xacro:include filename="$(find scara_description)/urdf/scara.ros2_control.xacro"/>
+
+  <!-- The SCARA is bolted to the table: fix base_link to the world -->
+  <link name="world"/>
+  <joint name="world_to_base_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${base_height}" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:scara_ros2_control name="ScaraSystem" hardware="$(arg hardware)"/>
+
+  <xacro:if value="${'$(arg hardware)' == 'gazebo'}">
+    <gazebo>
+      <plugin filename="gz_ros2_control-system"
+              name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(arg controllers_file)</parameters>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+
+</robot>

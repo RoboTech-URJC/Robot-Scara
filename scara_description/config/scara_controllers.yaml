@@ -1,0 +1,48 @@
+# ros2_control controllers of the SCARA.
+# Same file for mock hardware, Gazebo and (later) the real robot.
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: parallel_gripper_action_controller/GripperActionController
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - shoulder_joint
+      - slider_joint
+      - forearm_joint
+      - wrist_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    constraints:
+      stopped_velocity_tolerance: 0.01
+      goal_time: 0.0
+
+# Gripper driven by one servo (finger_2_joint mimics finger_1_joint).
+# Action: /gripper_controller/gripper_cmd (control_msgs/action/ParallelGripperCommand)
+gripper_controller:
+  ros__parameters:
+    joint: finger_1_joint
+    state_interfaces:
+      - position
+      - velocity
+    goal_tolerance: 0.0005      # m
+    allow_stalling: true        # succeed when the fingers stop on a grasped piece
+    stall_velocity_threshold: 0.001
+    stall_timeout: 0.5
+    max_effort: 1.17            # N, same as the URDF limit (estimado)
+    max_velocity: 0.05          # m/s

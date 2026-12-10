@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!--
+  ros2_control system of the SCARA.
+  Same interfaces in simulation and on the real robot (open-loop steppers + gripper servo):
+    command: position | state: position, velocity
+  Only the hardware plugin changes:
+    mock   -> mock_components/GenericSystem (RViz / MoveIt without physics)
+    gazebo -> gz_ros2_control/GazeboSimSystem
+    real   -> pending (a4988_motor_control_hardware_interface, separate repo; gripper servo TBD)
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="scara_joint_interfaces" params="joint initial">
+    <joint name="${joint}">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">${initial}</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="scara_ros2_control" params="name hardware">
+    <ros2_control name="${name}" type="system">
+      <hardware>
+        <xacro:if value="${hardware == 'mock'}">
+          <plugin>mock_components/GenericSystem</plugin>
+          <param name="calculate_dynamics">true</param>
+        </xacro:if>
+        <xacro:if value="${hardware == 'gazebo'}">
+          <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </xacro:if>
+      </hardware>
+
+      <!-- Arm, kinematic order: base rotation, Z slider, forearm, wrist -->
+      <xacro:scara_joint_interfaces joint="shoulder_joint" initial="0.0"/>
+      <xacro:scara_joint_interfaces joint="slider_joint"   initial="0.0"/>
+      <xacro:scara_joint_interfaces joint="forearm_joint"  initial="0.0"/>
+      <xacro:scara_joint_interfaces joint="wrist_joint"    initial="0.0"/>
+      <!-- Gripper: one servo moves both fingers. finger_2_joint mimics finger_1_joint in the URDF,
+           so it only has state interfaces. -->
+      <xacro:scara_joint_interfaces joint="finger_1_joint" initial="0.0"/>
+      <joint name="finger_2_joint">
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+    </ros2_control>
+  </xacro:macro>
+
+</robot>

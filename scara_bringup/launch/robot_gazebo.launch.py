@@ -20,11 +20,34 @@ from os.path import dirname, join
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable
+from launch.actions import (DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction,
+                            SetEnvironmentVariable)
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
+
+
+# Robot pose per world: x y z yaw of base_link's parent (the `world` link of the URDF).
+# chess_house: on the table, keep in sync with scripts/generate_chess_house.py
+# (TABLE_X + ROBOT_ON_TABLE_X, TABLE_Y, TABLE_HEIGHT).
+WORLD_SPAWN = {
+    'empty': ('0.0', '0.0', '0.0', '0.0'),
+    'chess_house': ('2.35', '0.5', '0.75', '0.0'),
+}
+
+
+def spawn_robot(context):
+    world = LaunchConfiguration('world').perform(context)
+    x, y, z, yaw = WORLD_SPAWN.get(world, WORLD_SPAWN['empty'])
+    return [Node(
+        package='ros_gz_sim',
+        executable='create',
+        output='screen',
+        arguments=['-name', 'scara', '-topic', 'robot_description',
+                   '-x', x, '-y', y, '-z', z, '-Y', yaw],
+        parameters=[{'use_sim_time': True}],
+    )]
 
 
 def generate_launch_description():
@@ -58,15 +81,6 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration('gui')),
     )
 
-    # The robot is fixed to the world through the `world` link of the URDF
-    spawn_robot = Node(
-        package='ros_gz_sim',
-        executable='create',
-        output='screen',
-        arguments=['-name', 'scara', '-topic', 'robot_description'],
-        parameters=[{'use_sim_time': True}],
-    )
-
     bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
@@ -88,7 +102,7 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        DeclareLaunchArgument('world', default_value='empty',
+        DeclareLaunchArgument('world', default_value='chess_house',
                               description='World file name (without .sdf) in scara_bringup/worlds'),
         DeclareLaunchArgument('gui', default_value='true', description='Open the Gazebo GUI'),
         DeclareLaunchArgument('rviz', default_value='false'),
@@ -96,7 +110,8 @@ def generate_launch_description():
         robot_state_publisher,
         gazebo_server,
         gazebo_client,
-        spawn_robot,
+        # The robot is fixed to the world through the `world` link of the URDF
+        OpaqueFunction(function=spawn_robot),
         bridge,
         rviz,
     ])

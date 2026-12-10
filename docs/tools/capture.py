@@ -76,9 +76,10 @@ def main():
         deadline = time.time() + args.timeout
         while time.time() < deadline:
             images = sorted(glob.glob(os.path.join(frames, '*.png')), key=os.path.getmtime)
-            if len(images) >= 3:
+            if len(images) >= 4:
                 os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-                shutil.copy(images[-1], args.out)
+                # The newest frame may still be being written: take the previous one
+                shutil.copy(images[-2], args.out)
                 print(f'Saved {args.out}')
                 break
             time.sleep(0.5)

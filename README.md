@@ -4,13 +4,20 @@ ROS 2 version of the RoboTech URJC SCARA arm, based on the
 [HowToMechatronics SCARA](https://howtomechatronics.com/projects/scara-robot-how-to-build-your-own-arduino-based-robot/).
 The Arduino + Python version that plays tic-tac-toe lives in the `main` branch.
 
-| Home pose | Arm moved, gripper closed |
+![SCARA on a table in front of a chess board](docs/images/chess_house_overview.png)
+
+| Chess board | Arm over the board |
+|---|---|
+| ![Chess board](docs/images/chess_board_closeup.png) | ![Arm over the board](docs/images/chess_house_arm.png) |
+
+| Home pose (empty world) | Arm moved, gripper closed |
 |---|---|
 | ![Home pose](docs/images/sim_home.png) | ![Arm moved](docs/images/sim_moved.png) |
 | **Gripper open** | **Gripper closed** |
 | ![Gripper open](docs/images/gripper_open.png) | ![Gripper closed](docs/images/gripper_closed.png) |
 
-*Gazebo Harmonic simulation, controlled through `ros2_control`.*
+*Gazebo Harmonic simulation, controlled through `ros2_control`. Default world: `chess_house`
+(the SCARA on a table in a house, in front of a chess board with all its pieces).*
 
 ## Project status
 
@@ -19,7 +26,7 @@ The Arduino + Python version that plays tic-tac-toe lives in the `main` branch.
 | Robot model (URDF/xacro, Phobos export with DAE meshes) | Done. Joint limits are estimates until the limit switches are installed. |
 | Gazebo simulation + `ros2_control` | Done: `arm_controller` (trajectories) and `gripper_controller` (servo gripper). |
 | MoveIt 2 | Next step. |
-| World with table and chess board | Planned. |
+| World: house, table, chess board and pieces | Done (`chess_house`). The current gripper is too wide for the 22 mm squares (see [Known limitations](#known-limitations)). |
 | Real hardware | Planned: A4988 stepper hardware interface (separate repo) + gripper servo. |
 
 ## Packages
@@ -51,10 +58,12 @@ Every command in a new terminal needs `source ~/scara_ws/install/setup.bash` fir
 **1. Launch the simulation** (Gazebo + RViz + controllers):
 
 ```bash
-ros2 launch scara_bringup simulation.launch.py
+ros2 launch scara_bringup simulation.launch.py                 # house + table + chess board
+ros2 launch scara_bringup simulation.launch.py world:=empty    # robot alone on the floor
 ```
 
-Add `gui:=false` to run Gazebo without its window, `rviz:=false` to skip RViz.
+Add `gui:=false` to run Gazebo without its window, `rviz:=false` to skip RViz. The house takes
+some seconds to load.
 
 **2. Check that the controllers are active:**
 
@@ -97,9 +106,23 @@ With the simulation running (it also works with `gui:=false`), `docs/tools/captu
 temporary camera in Gazebo and saves one picture:
 
 ```bash
-python3 src/Robot-Scara/docs/tools/capture.py --eye 1.0 0.85 0.65 --target 0.12 0.05 0.22 \
-  --out src/Robot-Scara/docs/images/sim_home.png
+# chess_house world
+python3 src/Robot-Scara/docs/tools/capture.py --world chess_house --eye 3.75 1.55 1.55 \
+  --target 2.5 0.45 0.78 --out src/Robot-Scara/docs/images/chess_house_overview.png
+# empty world
+python3 src/Robot-Scara/docs/tools/capture.py --world empty --eye 1.0 0.85 0.65 \
+  --target 0.12 0.05 0.22 --out src/Robot-Scara/docs/images/sim_home.png
 ```
+
+Avoid views of the house walls and TV: they show photos of real people.
+
+## Known limitations
+
+- **Joint limits are estimates** (Phobos exported placeholders). With the current `forearm_joint`
+  limit the arm cannot fold enough to reach ranks 1-2 of the board (closer than ~0.22 m to the base).
+- **The gripper is too wide for the board:** the gripper base is ~78 mm wide and the open fingers
+  ~72 mm, while the squares are 22 mm (the board must fit in the ~0.36 m reach). Picking a piece in
+  the initial position hits its neighbours. The gripper still to be designed should be slimmer.
 
 ## License
 

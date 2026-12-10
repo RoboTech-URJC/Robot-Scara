@@ -4,4 +4,9 @@
 #
 # Planned: a4988_motor_control_hardware_interface (ros2_control hardware interface for
 # A4988 stepper drivers, separate repo authored by Justo). Add it here when it exists.
-repositories: {}
+repositories:
+  # House models used by the chess_house world (Gazebo Harmonic port)
+  thirdparty/aws-robomaker-small-house-world:
+    type: git
+    url: https://github.com/Juancams/aws-robomaker-small-house-world.git
+    version: ros2-jazzy

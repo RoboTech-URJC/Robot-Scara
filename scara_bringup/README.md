@@ -10,11 +10,13 @@ Launch files, worlds and configuration to run the SCARA in Gazebo Harmonic with 
 | `robot_gazebo.launch.py` | Gazebo server (+ GUI), `robot_state_publisher` with `hardware:=gazebo`, spawn, `/clock` bridge. |
 | `robot_controllers.launch.py` | Spawns `joint_state_broadcaster`, `arm_controller` and `gripper_controller` (waits for the controller_manager). |
 
-Arguments: `world` (`empty`, file name in `worlds/` without `.sdf`), `gui` (`true`), `rviz`.
+Arguments: `world` (`chess_house` | `empty`, file name in `worlds/` without `.sdf`), `gui` (`true`),
+`rviz`. The robot pose depends on the world (`WORLD_SPAWN` in `robot_gazebo.launch.py`): on the
+table in `chess_house`, at the origin in `empty`.
 
 ```bash
-ros2 launch scara_bringup simulation.launch.py            # with GUI
-ros2 launch scara_bringup simulation.launch.py gui:=false # headless
+ros2 launch scara_bringup simulation.launch.py                              # chess_house, with GUI
+ros2 launch scara_bringup simulation.launch.py world:=empty gui:=false      # empty world, headless
 ```
 
 ## Moving the arm
@@ -47,5 +49,26 @@ joint is driven by `gz_ros2_control` instead.
 
 ## Worlds
 
-`worlds/empty.sdf`: ground plane, light and the `Sensors` system (renders cameras, used by
-`docs/tools/capture.py`).
+| World | Contents |
+|---|---|
+| `chess_house` (default) | House from `aws_robomaker_small_house_world` (dependency in `third_parties.repos`), a 1.0 × 0.6 m table 0.75 m high in the living room at (2.6, 0.5), the SCARA on the table (base at (2.35, 0.5)) and a chess board with the 32 pieces in the initial position. |
+| `empty` | Ground plane and light. |
+
+Both load the `Sensors` system (renders cameras, used by `docs/tools/capture.py`).
+
+### chess_house
+
+`worlds/chess_house.sdf` is **generated**: edit `scripts/generate_chess_house.py` and run it again
+(the house models are referenced with `model://`, not copied):
+
+```bash
+cd ~/scara_ws && source install/setup.bash
+python3 src/Robot-Scara/scara_bringup/scripts/generate_chess_house.py
+```
+
+- Board: 22 mm squares, centered 0.24 m in front of the robot base, a1 dark and on the robot's
+  left. White on ranks 1-2 (robot side), black on ranks 7-8.
+- Pieces: simple shapes made of primitives (22-42 mm high), dynamic (can be pushed and picked),
+  cylinder collisions with friction 0.8. Model names: `<color>_<piece>_<square>`, e.g.
+  `black_pawn_d7`.
+- If you move the table, update `WORLD_SPAWN` in `launch/robot_gazebo.launch.py` too.

@@ -39,7 +39,8 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        DeclareLaunchArgument('world', default_value='empty'),
+        DeclareLaunchArgument('world', default_value='chess_house',
+                              description='chess_house | empty'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='true'),
         gazebo,

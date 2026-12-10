@@ -183,8 +183,8 @@ lógica del juego). La fidelidad de la física (inercias exactas) **no** es prio
 3. Revisar el modelo nuevo (Phobos) contra el robot real: Justo revisa offsets/ejes.
 4. **MoveIt 2** (`scara_moveit_config`): siguiente paso. Ojo: KDL no resuelve bien IK de 4 GDL
    con objetivos de pose completa; usar `position_only_ik` o un plugin de IK analítica para SCARA.
-5. Mundo tipo casa con el SCARA montado en una mesa frente a un tablero de ajedrez con piezas
-   (pedido por Justo, 2026-12-10).
+5. ~~Mundo tipo casa con el SCARA en una mesa frente a un tablero de ajedrez~~: hecho
+   (`chess_house`, 2026-12-10). Ver hallazgos abajo.
 6. Repo aparte `a4988_motor_control_hardware_interface` para el robot real.
 
 ## Estado actual (2026-12-10, hechos verificados en `ros2-jazzy`)
@@ -217,6 +217,27 @@ lógica del juego). La fidelidad de la física (inercias exactas) **no** es prio
 - Software instalado en este PC: `ros-jazzy-moveit` 2.12.4, `ros-jazzy-ros2-control` 4.44.0,
   `ros-jazzy-ros2-controllers` 4.39.0, `ros-jazzy-gz-ros2-control` 1.2.17, `ros-jazzy-ros-gz` 1.0.22,
   Gazebo Sim 8.11. **No** instalado: `pick_ik`.
+
+### Mundo `chess_house` (2026-12-10)
+
+- Casa: `aws_robomaker_small_house_world` (fork `Juancams`, rama `ros2-jazzy`, la misma que usa
+  coco-bot) en `third_parties.repos` → `src/thirdparty/`. Sus modelos se referencian con
+  `model://` (env-hook del paquete). **Los retratos y la tele de la casa muestran fotos de personas
+  reales**: no encuadrarlos en capturas para el repo.
+- `worlds/chess_house.sdf` es **generado** por `scara_bringup/scripts/generate_chess_house.py`
+  (mesa, tablero y piezas con primitivas + contenido de la casa sin sus plugins). Mesa en
+  (2.6, 0.5), alto 0.75; robot en (2.35, 0.5) mirando a +x (`WORLD_SPAWN` del launch, en sync con
+  el script). Tablero de casillas de 22 mm a 0.24 m de la base; a1 oscura a la izquierda del robot;
+  blancas del lado del robot.
+- **Hallazgo 1 (alcance):** alcance máx 0.364 m; con el límite estimado de `forearm_joint` (1.94)
+  el mínimo es ~0.217 m → las filas 1-2 (0.16-0.19 m) no son alcanzables. Depende de los límites
+  reales.
+- **Hallazgo 2 (pinza):** la pinza del export (base ~78 mm, dedos abiertos ~72 mm) no cabe entre
+  piezas en casillas de 22 mm: al bajar a d7 choca con c8/d8/e8. Requisito para la pinza nueva:
+  más estrecha que ~2 casillas y que no baje por debajo de la altura del rey vecino.
+- La IK a mano con solo L1/L2 falla ~7 mm por los offsets laterales de los orígenes de joint:
+  usar la cadena completa del URDF (o MoveIt).
+- `capture.py`: copiar el **penúltimo** frame (el último puede estar a medio escribir).
 
 ### Pendiente / problemas conocidos
 
